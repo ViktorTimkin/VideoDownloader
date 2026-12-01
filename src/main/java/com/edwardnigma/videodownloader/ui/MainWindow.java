@@ -34,6 +34,8 @@ public class MainWindow {
     private final ToggleButton quality480Button;
     private final ToggleButton quality720Button;
     private final ToggleButton quality1080Button;
+    private final ToggleButton quality1440Button;
+    private final ToggleButton quality2160Button;
     private final ProgressBar progressBar;
     private final TextField savePathField;
     private final Button chooseFolderButton;
@@ -63,11 +65,15 @@ public class MainWindow {
         this.quality480Button = new ToggleButton("480p");
         this.quality720Button = new ToggleButton("720p");
         this.quality1080Button = new ToggleButton("1080p");
+        this.quality1440Button = new ToggleButton("1440p");
+        this.quality2160Button = new ToggleButton("2160p");
         ToggleGroup toggleGroup = new ToggleGroup();
         quality360Button.setToggleGroup(toggleGroup);
         quality480Button.setToggleGroup(toggleGroup);
         quality720Button.setToggleGroup(toggleGroup);
         quality1080Button.setToggleGroup(toggleGroup);
+        quality1440Button.setToggleGroup(toggleGroup);
+        quality2160Button.setToggleGroup(toggleGroup);
         quality480Button.setSelected(true);
         Label savePathLabel = new Label("Save folder");
         this.savePathField = new TextField();
@@ -85,7 +91,9 @@ public class MainWindow {
                 quality360Button,
                 quality480Button,
                 quality720Button,
-                quality1080Button
+                quality1080Button,
+                quality1440Button,
+                quality2160Button
         );
 
         HBox savePathHBox = new HBox(20);
@@ -456,6 +464,16 @@ public class MainWindow {
             qualityVideo = QualityVideo.P1080;
             updateVideoSize();
         });
+
+        quality1440Button.setOnAction(event -> {
+            qualityVideo = QualityVideo.P1440;
+            updateVideoSize();
+        });
+
+        quality2160Button.setOnAction(event -> {
+            qualityVideo = QualityVideo.P2160;
+            updateVideoSize();
+        });
     }
 
     private void initializeChooseFolderButton() {
@@ -561,6 +579,8 @@ public class MainWindow {
         quality480Button.setDisable(true);
         quality720Button.setDisable(true);
         quality1080Button.setDisable(true);
+        quality1440Button.setDisable(true);
+        quality2160Button.setDisable(true);
         cancelButton.setDisable(false);
 
     }
@@ -574,6 +594,8 @@ public class MainWindow {
         quality480Button.setDisable(false);
         quality720Button.setDisable(false);
         quality1080Button.setDisable(false);
+        quality1440Button.setDisable(false);
+        quality2160Button.setDisable(false);
         cancelButton.setDisable(true);
         progressBar.progressProperty().unbind();
         progressBar.setProgress(0);

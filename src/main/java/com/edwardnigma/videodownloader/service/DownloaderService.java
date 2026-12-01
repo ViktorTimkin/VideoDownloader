@@ -144,6 +144,8 @@ public class DownloaderService {
             case P480 -> command.add("bv*[height<=480]+ba/b[height<=480]");
             case P720 -> command.add("bv*[height<=720]+ba/b[height<=720]");
             case P1080 -> command.add("bv*[height<=1080]+ba/b[height<=1080]");
+            case P1440 -> command.add("bv*[height<=1440]+ba/b[height<=1440]");
+            case P2160 -> command.add("bv*[height<=2160]+ba/b[height<=2160]");
         }
 
         if (isPlaylist(url)) {

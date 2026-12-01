@@ -167,6 +167,8 @@ public class VideoInfoService {
             case P480 -> "bv*[height<=480]+ba/b[height<=480]";
             case P720 -> "bv*[height<=720]+ba/b[height<=720]";
             case P1080 -> "bv*[height<=1080]+ba/b[height<=1080]";
+            case P1440 -> "bv*[height<=1440]+ba/b[height<=1440]";
+            case P2160 -> "bv*[height<=2160]+ba/b[height<=2160]";
         };
     }
 }
