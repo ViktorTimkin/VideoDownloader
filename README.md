@@ -19,7 +19,9 @@ The application uses the following external tools:
 
 They are stored in the `tools` directory next to the application.
 
-If downloading stops working, these files can be replaced with newer versions without rebuilding the application.
+The application automatically checks for yt-dlp updates on startup.
+
+External tools can also be updated manually without rebuilding the application.
 
 ## Supported Platforms
 
